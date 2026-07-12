@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-wine-950: #2a0e19;
+  --color-wine-900: #3d1024;
+  --color-wine-800: #4a0e24;
+  --color-wine-700: #6e1638;
+  --color-wine-600: #8c1f4a;
+  --color-wine-500: #a32851;
+  --color-rose-400: #c65a7c;
+  --color-rose-300: #dd8aa2;
+  --color-blush-200: #ecb9c6;
+  --color-blush-100: #f5dde2;
+  --color-cream-100: #fdf8f4;
+  --color-cream-50: #fffcfa;
+  --color-ink-900: #241019;
+  --color-gold-400: #c9a15a;
+  --color-gold-300: #ddc086;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 1.1s ease both;
+  --animate-drift: drift 12s ease-in-out infinite;
+  --animate-drift-slow: drift 18s ease-in-out infinite reverse;
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(18px, -22px) scale(1.05); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-100);
+  color: var(--color-ink-900);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-wine-700);
+  color: var(--color-cream-50);
+}
+
+/* Custom scrollbar for a polished feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush-200);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rose-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Organic asymmetric radius used as the page's signature shape */
+.organic-1 {
+  border-radius: 62% 38% 55% 45% / 45% 55% 45% 55%;
+}
+.organic-2 {
+  border-radius: 40% 60% 62% 38% / 55% 40% 60% 45%;
+}
+
+.text-stroke-gold {
+  -webkit-text-stroke: 1px var(--color-gold-400);
+}
